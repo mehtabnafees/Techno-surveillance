@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: Page Title -->
+<title>CCTV Camera Installation in Pakistan - Techno-surveillance</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* =========================================
+   CSS VARIABLES — EDIT COLORS HERE EASILY
+   ========================================= */
+:root {
+  --accent: #e84118;
+  --accent-hover: #c23616;
+  --dark: #1a1a2e;
+  --dark2: #16213e;
+  --nav-bg: #ffffff;
+  --body-bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --border: #dfe6e9;
+  --success: #00b894;
+  --error: #d63031;
+  --shadow: 0 4px 24px rgba(0,0,0,0.10);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.13);
+  --radius: 8px;
+  --font-main: 'Poppins', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--body-bg); color: var(--text-main); font-size: 15px; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* =========================================
+   TOP BAR
+   ========================================= */
+.topbar {
+  background: var(--dark);
+  color: #fff;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* EDIT: Company Welcome Text */
+.topbar-welcome {
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.topbar-tagline {
+  color: #b2bec3;
+  font-size: 12px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-social a {
+  color: #b2bec3;
+  font-size: 15px;
+  margin-left: 10px;
+  transition: color 0.2s;
+}
+.topbar-social a:hover { color: var(--accent); }
+.btn-quote-top {
+  background: var(--accent);
+  color: #fff;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-quote-top:hover { background: var(--accent-hover); transform: scale(1.04); }
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar {
+  background: var(--nav-bg);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+}
+/* EDIT: Logo Text */
+.logo {
+  font-family: var(--font-main);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo span { color: var(--accent); }
+.logo-icon {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links a {
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--accent); color: #fff; }
+.nav-links .btn-nav-quote {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+.nav-links .btn-nav-quote:hover { background: var(--accent-hover); }
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--dark);
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  padding: 10px 20px 18px;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--accent); }
+
+/* =========================================
+   HERO BANNER
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 60%, #e84118 100%);
+  color: #fff;
+  padding: 60px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: rgba(232,65,24,0.15);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 220px; height: 220px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+/* EDIT: Hero Heading */
+.hero h1 {
+  font-family: var(--font-main);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--accent); }
+/* EDIT: Hero Subtitle */
+.hero p {
+  font-size: 15px;
+  color: #b2bec3;
+  margin-bottom: 24px;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-hero-primary:hover { background: var(--accent-hover); transform: scale(1.04); }
+.btn-hero-secondary {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: background 0.2s;
+}
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.2); }
+.breadcrumb {
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.breadcrumb-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 8px; }
+.breadcrumb a { color: var(--accent); }
+.breadcrumb-sep { color: var(--border); }
+
+/* =========================================
+   MAIN CONTENT LAYOUT
+   ========================================= */
+.main-content {
+  max-width: 1200px;
+  margin: 36px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+}
+
+/* =========================================
+   SERVICES SECTION
+   ========================================= */
+.services-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  height: fit-content;
+}
+.section-eyebrow {
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.services-card h2 {
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+.services-list { display: flex; flex-direction: column; gap: 12px; }
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  transition: background 0.2s, transform 0.1s;
+}
+.service-item:hover { background: #fff5f3; transform: translateX(4px); }
+.service-item i { color: var(--accent); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+.service-item span { font-size: 14px; line-height: 1.5; }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.stat-box {
+  background: var(--dark);
+  color: #fff;
+  border-radius: 8px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.stat-box .num {
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-box .lbl { font-size: 11px; color: #b2bec3; margin-top: 3px; }
+
+/* =========================================
+   QUOTE FORM
+   ========================================= */
+.form-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  border-top: 4px solid var(--accent);
+}
+.form-card h3 {
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.form-card h3 i { color: var(--accent); }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group label .req { color: var(--accent); margin-left: 2px; }
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-main);
+  background: #fff;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,65,24,0.10); }
+.form-control.error { border-color: var(--error); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.radio-grid { display: flex; flex-direction: column; gap: 8px; }
+.radio-item, .check-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border 0.2s, background 0.2s;
+  font-size: 13.5px;
+}
+.radio-item:hover, .check-item:hover { border-color: var(--accent); background: #fff5f3; }
+.radio-item input, .check-item input { accent-color: var(--accent); width: 15px; height: 15px; }
+.radio-item.selected, .check-item.selected { border-color: var(--accent); background: #fff5f3; }
+.check-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.check-row .check-item { flex: 1; min-width: 90px; }
+.divider-or {
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 8px 0;
+  position: relative;
+}
+.divider-or::before, .divider-or::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: var(--border);
+}
+.divider-or::before { left: 0; }
+.divider-or::after { right: 0; }
+.slider-wrap { padding: 4px 0; }
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.slider-val {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--accent);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 5px;
+  cursor: pointer;
+}
+.harddisk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.hd-item {
+  padding: 9px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border 0.2s, background 0.2s, color 0.2s;
+}
+.hd-item:hover { border-color: var(--accent); color: var(--accent); }
+.hd-item.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn-submit {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 25px;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-submit:hover { background: var(--accent-hover); transform: scale(1.02); }
+.btn-submit:disabled { background: #b2bec3; cursor: not-allowed; transform: none; }
+.form-success {
+  display: none;
+  background: #d4efdf;
+  color: #1e8449;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 12px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   GALLERY SECTION
+   ========================================= */
+.gallery-section {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+}
+.section-header { margin-bottom: 24px; }
+.section-header h2 {
+  font-family: var(--font-main);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.section-header p { color: var(--text-muted); margin-top: 6px; font-size: 14px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  position: relative;
+}
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.gallery-item:hover img { transform: scale(1.07); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(232,65,24,0.0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+.gallery-overlay i { color: #fff; font-size: 28px; opacity: 0; transition: opacity 0.3s; }
+.gallery-item:hover .gallery-overlay { background: rgba(232,65,24,0.45); }
+.gallery-item:hover .gallery-overlay i { opacity: 1; }
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+.lightbox-close {
+  position: absolute;
+  top: 20px; right: 28px;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+  line-height: 1;
+  font-family: var(--font-main);
+}
+
+/* =========================================
+   INFO / BLOG SECTION
+   ========================================= */
+.info-section {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+}
+.info-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px;
+}
+.info-card h2 {
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+.info-card p { color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; font-size: 14.5px; }
+.info-card h3 {
+  font-family: var(--font-main);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 24px 0 10px;
+}
+.info-card ul { padding-left: 0; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.info-card ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+.info-card ul li::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+.faq-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 18px;
+  border-left: 3px solid var(--accent);
+}
+.faq-item h4 {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.faq-item p { font-size: 13.5px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+  background: var(--dark);
+  color: #fff;
+  padding: 50px 20px 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.4fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo {
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-logo span { color: var(--accent); }
+.footer-about { font-size: 13.5px; color: #b2bec3; line-height: 1.7; margin-bottom: 18px; }
+.footer-contact-list { display: flex; flex-direction: column; gap: 10px; }
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #b2bec3;
+}
+.footer-contact-list li i { color: var(--accent); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+.footer-contact-list a { color: #b2bec3; transition: color 0.2s; }
+.footer-contact-list a:hover { color: var(--accent); }
+.footer-col h4 {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+  color: #fff;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  color: #b2bec3;
+  font-size: 13.5px;
+  transition: color 0.2s, padding 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a::before { content: '›'; color: var(--accent); font-size: 16px; }
+.footer-links a:hover { color: var(--accent); padding-left: 4px; }
+.footer-map iframe {
+  width: 100%;
+  height: 180px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 4px;
+}
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.footer-social a {
+  background: rgba(255,255,255,0.08);
+  color: #b2bec3;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+.footer-social a:hover { background: var(--accent); color: #fff; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #636e72;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-bottom a { color: var(--accent); }
+
+/* =========================================
+   WHATSAPP FLOAT BUTTON
+   ========================================= */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #25D366;
+  color: #fff;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 999;
+  transition: transform 0.2s;
+  /* EDIT: Replace with your WhatsApp number */
+}
+.whatsapp-float:hover { transform: scale(1.12); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .main-content { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 24px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; }
+  .topbar-inner { justify-content: center; text-align: center; }
+  .topbar-left { flex-direction: column; gap: 4px; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .harddisk-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 400px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==========================================
+     TOP BAR
+     ========================================== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <!-- EDIT: Techno-surveillance -->
+      <span class="topbar-welcome">⭐ WELCOME TO Techno-surveillance</span>
+      <!-- EDIT: Tagline -->
+      <span class="topbar-tagline">Professional CCTV Installation in Islamabad</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <!-- EDIT: Replace # with your social media URLs -->
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <a href="#quote-form" class="btn-quote-top">Get Quote</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     NAVBAR
+     ========================================== -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <!-- EDIT: Logo Text -->
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fas fa-video"></i></div>
+      Your<span>Company</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">All Products</a></li>
+      <li><a href="#quote-form" class="btn-nav-quote">Get Quote</a></li>
+      <li><a href="#footer">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">All Products</a>
+    <a href="#quote-form">Get Quote</a>
+    <a href="#footer">Contact Us</a>
+  </div>
+</nav>
+
+<!-- ==========================================
+     HERO BANNER
+     ========================================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- EDIT: Hero Heading -->
+    <h1>CCTV Camera <span>Installation</span> in Islamabad</h1>
+    <!-- EDIT: Hero Description -->
+    <p>Professional security camera installation for homes, offices & businesses across Islamabad, Rawalpindi & surrounding areas.</p>
+    <div class="hero-btns">
+      <a href="#quote-form" class="btn-hero-primary"><i class="fas fa-clipboard-list"></i> Get Free Quote</a>
+      <a href="tel:03215889168" class="btn-hero-secondary"><i class="fas fa-phone"></i> Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="#">Home</a>
+    <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:10px"></i></span>
+    <!-- EDIT: Breadcrumb Text -->
+    <span>CCTV Camera Installation</span>
+  </div>
+</div>
+
+<!-- ==========================================
+     MAIN CONTENT: SERVICES + FORM
+     ========================================== -->
+<div class="main-content">
+
+  <!-- LEFT: Services -->
+  <div>
+    <div class="services-card">
+      <div class="section-eyebrow">Our Services</div>
+      <!-- EDIT: Services Section Heading -->
+      <h2>We Are at Your Service</h2>
+      <div class="services-list">
+        <!-- EDIT: Add/Remove/Change service items below -->
+        <div class="service-item">
+          <i class="fas fa-camera"></i>
+          <span>CCTV camera installation in Islamabad and surrounding areas</span>
+        </div>
+        <div class="service-item">
+          <i class="fas fa-lightbulb"></i>
+          <span>Advice, guidance, and specification of what CCTV system is needed</span>
+        </div>
+        <div class="service-item">
+          <i class="fas fa-tools"></i>
+          <span>Professional installation service across Islamabad / Rawalpindi</span>
+        </div>
+        <div class="service-item">
+          <i class="fas fa-wrench"></i>
+          <span>Maintenance and repair of existing CCTV systems</span>
+        </div>
+        <div class="service-item">
+          <i class="fas fa-sync-alt"></i>
+          <span>Upgrades to your current CCTV systems</span>
+        </div>
+        <div class="service-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>24-hour property, people and operations monitoring</span>
+        </div>
+      </div>
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <!-- EDIT: Change numbers/labels -->
+        <div class="stat-box"><div class="num">500+</div><div class="lbl">Installations</div></div>
+        <div class="stat-box"><div class="num">10+</div><div class="lbl">Years Experience</div></div>
+        <div class="stat-box"><div class="num">24/7</div><div class="lbl">Support</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Quote Form -->
+  <div id="quote-form">
+    <div class="form-card">
+      <h3><i class="fas fa-clipboard-check"></i> Get Installation Quote</h3>
+
+      <!-- Name -->
+      <div class="form-group">
+        <label>Name <span class="req">*</span></label>
+        <input type="text" id="f-name" class="form-control" placeholder="Your full name">
+      </div>
+
+      <!-- Contact -->
+      <div class="form-group">
+        <label>Contact Number <span class="req">*</span></label>
+        <input type="tel" id="f-phone" class="form-control" placeholder="e.g. 0321-5889168">
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>Address</label>
+        <div class="form-row">
+          <input type="text" class="form-control" placeholder="Address Line 1">
+          <input type="text" class="form-control" placeholder="City">
+        </div>
+        <input type="text" class="form-control" placeholder="State / Province" style="margin-top:8px">
+        <textarea class="form-control" rows="2" placeholder="Write your complete address..." style="margin-top:8px; resize:vertical;"></textarea>
+      </div>
+
+      <!-- Package -->
+      <div class="form-group">
+        <label>Select Your Package</label>
+        <div class="radio-grid" id="packageGroup">
+          <!-- EDIT: Add/Remove packages -->
+          <label class="radio-item"><input type="radio" name="package" value="4 Wireless Camera Package"> 4 Wireless Camera Package</label>
+          <label class="radio-item"><input type="radio" name="package" value="8 Camera Package 1MP HD"> 8 Camera Package 1MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="8 Camera Package 2MP HD"> 8 Camera Package 2MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4 Camera Package 1MP HD"> 4 Camera Package 1MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4 Camera Package 2MP HD"> 4 Camera Package 2MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4 Camera Package 2MP IP"> 4 Camera Package 2MP IP</label>
+        </div>
+        <div class="divider-or">OR</div>
+        <label class="radio-item"><input type="radio" name="package" value="custom"> Custom requirements according to your need</label>
+      </div>
+
+      <!-- Brand -->
+      <div class="form-group">
+        <label>Select Brand</label>
+        <div class="check-row">
+          <label class="check-item"><input type="checkbox" value="Hikvision"> Hikvision</label>
+          <label class="check-item"><input type="checkbox" value="Dahua"> Dahua</label>
+          <label class="check-item"><input type="checkbox" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <!-- Camera Count Slider -->
+      <div class="form-group">
+        <label>Number of Cameras</label>
+        <div class="slider-wrap">
+          <div class="slider-label">
+            <span>Select cameras needed</span>
+            <span class="slider-val" id="camVal">1</span>
+          </div>
+          <input type="range" id="camSlider" min="1" max="64" value="1" oninput="updateSlider()">
+        </div>
+      </div>
+
+      <!-- DVR Channels -->
+      <div class="form-group">
+        <label>Select Video Recorder (DVR/NVR)</label>
+        <select id="dvrSelect" class="form-control" onchange="styleSelect(this)">
+          <!-- dynamically updated by JS based on camera count -->
+          <option value="">-- Select Number of Channels --</option>
+          <option value="4ch">4 Channel</option>
+          <option value="8ch">8 Channel</option>
+          <option value="16ch">16 Channel</option>
+          <option value="32ch">32 Channel</option>
+          <option value="64ch">64 Channel</option>
+        </select>
+      </div>
+
+      <!-- Hard Disk -->
+      <div class="form-group">
+        <label>Select Hard Disk</label>
+        <div class="harddisk-grid" id="hdGroup">
+          <!-- EDIT: Add/Remove harddisk options -->
+          <div class="hd-item" onclick="selectHD(this)">320 GB</div>
+          <div class="hd-item" onclick="selectHD(this)">500 GB</div>
+          <div class="hd-item" onclick="selectHD(this)">1 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">2 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">4 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">8 TB</div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea id="f-notes" class="form-control" rows="3" placeholder="Describe your requirements, location details, or any special requests..."></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+        <i class="fas fa-paper-plane"></i> Submit Quote Request
+      </button>
+      <div class="form-success" id="formSuccess">
+        <i class="fas fa-check-circle"></i> Thank you! We'll contact you within 24 hours.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     IMAGE GALLERY
+     ========================================== -->
+<section class="gallery-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Work</div>
+    <!-- EDIT: Gallery Heading -->
+    <h2>CCTV Installation Gallery</h2>
+    <p>Real installations completed by our professional team across Islamabad & Rawalpindi.</p>
+  </div>
+  <div class="gallery-grid">
+    <!-- EDIT: Replace placeholder image URLs with your actual images -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/1a1a2e/e84118?text=CCTV+Work+1" alt="CCTV Installation 1">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/16213e/e84118?text=CCTV+Work+2" alt="CCTV Installation 2">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/2d3436/e84118?text=CCTV+Work+3" alt="CCTV Installation 3">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/1a1a2e/ffffff?text=CCTV+Work+4" alt="CCTV Installation 4">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/e84118/ffffff?text=CCTV+Work+5" alt="CCTV Installation 5">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/16213e/ffffff?text=CCTV+Work+6" alt="CCTV Installation 6">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/2d3436/ffffff?text=CCTV+Work+7" alt="CCTV Installation 7">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/1a1a2e/e84118?text=CCTV+Work+8" alt="CCTV Installation 8">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://placehold.co/400x300/e84118/1a1a2e?text=CCTV+Work+9" alt="CCTV Installation 9">
+      <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightboxImg" src="" alt="CCTV Work">
+</div>
+
+<!-- ==========================================
+     INFO / BLOG SECTION
+     ========================================== -->
+<section class="info-section">
+  <div class="info-card">
+    <!-- EDIT: Info Heading -->
+    <h2>CCTV Camera Installation in Pakistan</h2>
+
+    <!-- EDIT: Main Description -->
+    <p>We provide the best high-quality CCTV camera installation services in the capital of Pakistan. Due to increasing security concerns, many homes, offices, and businesses are now installing CCTV cameras for round-the-clock surveillance. We offer the best rates of CCTV cameras in Islamabad and Rawalpindi twin cities, with professional installation right at your doorstep.</p>
+
+    <p>CCTV stands for Closed-Circuit Television. With CCTV systems, you can record videos, capture images, and keep an eye on your home or office from anywhere in the world — simply connect to the internet and watch a live stream. If something goes wrong on your property, you can immediately monitor and respond.</p>
+
+    <h3>Types of CCTV Cameras</h3>
+    <!-- EDIT: Add/Remove camera types -->
+    <ul>
+      <li>Dome Camera</li>
+      <li>Bullet Camera</li>
+      <li>C Mount Camera</li>
+      <li>Day / Night Camera</li>
+      <li>PTZ Camera (Pan-Tilt-Zoom)</li>
+    </ul>
+
+    <div class="faq-grid">
+      <!-- EDIT: FAQ Items -->
+      <div class="faq-item">
+        <h4>What type of CCTV Camera Should I Buy?</h4>
+        <p>Choose a CCTV camera based on your primary location and needs. Indoor locations typically need dome cameras, while outdoor locations benefit from bullet or PTZ cameras for wider coverage.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How many days can CCTV record videos?</h4>
+        <p>After installation, CCTV can record up to 90 days or more, depending on video quality settings and available hard disk storage capacity.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is Maintenance Required?</h4>
+        <p>CCTV cameras generally require minimal maintenance. With quality equipment and professional installation, your system can operate reliably for many years.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Identification of Criminals</h4>
+        <p>CCTV cameras are a powerful tool for law enforcement. High-resolution footage makes it easier to identify and prosecute criminals, significantly enhancing public safety.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     FOOTER
+     ========================================== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <!-- Company Info -->
+    <div>
+      <!-- EDIT: Footer Logo & About -->
+      <div class="footer-logo">
+        <div class="logo-icon"><i class="fas fa-video"></i></div>
+        Your<span>Company</span>
+      </div>
+      <p class="footer-about">
+        <!-- EDIT: Footer description -->
+        Professional CCTV camera installation and security solutions in All Pakistan, Rawalpindi, and surrounding areas. Trusted by 500+ clients.
+      </p>
+      <ul class="footer-contact-list">
+        <!-- EDIT: Address, Phone, Email -->
+        <li><i class="fas fa-map-marker-alt"></i>
+          <span>Shop No 3, Basement, ZamZam Center, Main PWD Road, Phase 2 Block A, Pakistan Town, Islamabad</span>
+        </li>
+        <li><i class="fas fa-phone"></i>
+          <a href="tel:03002501317">03002501317</a>
+        </li>
+        <li><i class="fas fa-phone-alt"></i>
+          <a href="tel:05183175218">051-8317518</a>
+        </li>
+        <li><i class="fas fa-envelope"></i>
+          <!-- EDIT: Email -->
+          <a href="mailto:sales@yourcompany.com">sales@yourcompany.com</a>
+        </li>
+      </ul>
+      <div class="footer-social" style="margin-top:18px">
+        <!-- EDIT: Social Links -->
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <!-- Important Links -->
+    <div class="footer-col">
+      <h4>Important Links</h4>
+      <div class="footer-links">
+        <!-- EDIT: Footer links -->
+        <a href="#">Home</a>
+        <a href="#">CCTV Packages</a>
+        <a href="#">Solar Packages</a>
+        <a href="#">Hikvision Cameras</a>
+        <a href="#">Dahua Cameras</a>
+        <a href="#">About Us</a>
+        <a href="#quote-form">Get Quote</a>
+        <a href="#footer">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="footer-col">
+      <h4>Our Location</h4>
+      <!-- EDIT: Replace with your Google Maps embed src -->
+      <iframe
+        src="https://maps.google.com/maps?q=Pakistan+Town+Islamabad&t=m&z=14&output=embed&iwloc=near"
+        allowfullscreen
+        loading="lazy"
+        title="Our Location">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <!-- EDIT: Copyright Text & Year -->
+    <span>© 2025 Techno-surveillance. All rights reserved.</span>
+    <span>Designed & Developed by <a href="#">Techno-surveillance</a></span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<!-- EDIT: Replace 923215889168 with your WhatsApp number (with country code, no +) -->
+<a href="https://wa.me/9230025101317" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ==========================================
+     JAVASCRIPT
+     ========================================== -->
+<script>
+// --- Mobile Menu Toggle ---
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// --- Camera Slider Update ---
+function updateSlider() {
+  const val = document.getElementById('camSlider').value;
+  document.getElementById('camVal').textContent = val;
+  updateDVROptions(parseInt(val));
+}
+
+// --- Dynamic DVR options based on camera count ---
+function updateDVROptions(cameras) {
+  const sel = document.getElementById('dvrSelect');
+  const options = [
+    { val: '', label: '-- Select Number of Channels --' },
+    { val: '4ch', label: '4 Channel', min: 1 },
+    { val: '8ch', label: '8 Channel', min: 1 },
+    { val: '16ch', label: '16 Channel', min: 9 },
+    { val: '32ch', label: '32 Channel', min: 17 },
+    { val: '64ch', label: '64 Channel', min: 33 },
+  ];
+  const prev = sel.value;
+  sel.innerHTML = '';
+  options.forEach(opt => {
+    if (opt.min === undefined || cameras >= opt.min) {
+      const o = document.createElement('option');
+      o.value = opt.val; o.textContent = opt.label;
+      sel.appendChild(o);
+    }
+  });
+  sel.value = prev;
+}
+
+// --- Hard Disk Selection ---
+function selectHD(el) {
+  document.querySelectorAll('.hd-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// --- Radio Item Highlight ---
+document.querySelectorAll('.radio-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const name = this.querySelector('input').name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
+      inp.closest('.radio-item').classList.remove('selected');
+    });
+    this.classList.add('selected');
+  });
+});
+
+// --- Checkbox Highlight ---
+document.querySelectorAll('.check-item').forEach(item => {
+  item.addEventListener('click', function() {
+    this.classList.toggle('selected');
+  });
+});
+
+// --- Form Validation & Submit ---
+function submitForm() {
+  const name = document.getElementById('f-name');
+  const phone = document.getElementById('f-phone');
+  let valid = true;
+
+  // Clear previous errors
+  [name, phone].forEach(f => f.classList.remove('error'));
+
+  if (!name.value.trim()) { name.classList.add('error'); name.focus(); valid = false; }
+  if (!phone.value.trim()) { phone.classList.add('error'); if(valid) phone.focus(); valid = false; }
+
+  if (!valid) {
+    // Shake effect
+    const card = document.querySelector('.form-card');
+    card.style.animation = 'none';
+    setTimeout(() => { card.style.animation = ''; }, 10);
+    return;
+  }
+
+  // Show submitting state
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+  // Simulate form submission (replace with real backend/email API)
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    // EDIT: Add your form submission logic here (emailjs, formspree, etc.)
+  }, 1800);
+}
+
+// Remove error on input
+document.getElementById('f-name').addEventListener('input', function() { this.classList.remove('error'); });
+document.getElementById('f-phone').addEventListener('input', function() { this.classList.remove('error'); });
+
+// --- Lightbox ---
+function openLightbox(el) {
+  const src = el.querySelector('img').src;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// --- Smooth scroll for anchor links ---
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  });
+});
+
+// Init DVR options on load
+updateDVROptions(1);
+</script>
+</body>
+</html>

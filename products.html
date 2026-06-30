@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products & Packages - Your Company Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--accent:#e84118;--accent-hover:#c23616;--dark:#1a1a2e;--dark2:#16213e;--nav-bg:#fff;--body-bg:#f5f6fa;--card-bg:#fff;--text-main:#2d3436;--text-muted:#636e72;--border:#dfe6e9;--shadow:0 4px 24px rgba(0,0,0,.10);--shadow-md:0 8px 32px rgba(0,0,0,.13);--radius:8px;--font-main:'Poppins',sans-serif;--font-body:'Roboto',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-body);background:var(--body-bg);color:var(--text-main);font-size:15px}a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%;display:block}
+.topbar{background:var(--dark);color:#fff;padding:9px 0;font-size:13px}.topbar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.topbar-left{display:flex;align-items:center;gap:16px}.topbar-welcome{font-family:var(--font-main);font-weight:600;font-size:13px}.topbar-tagline{color:#b2bec3;font-size:12px}.topbar-right{display:flex;align-items:center;gap:12px}.topbar-social a{color:#b2bec3;font-size:15px;margin-left:10px;transition:color .2s}.topbar-social a:hover{color:var(--accent)}.btn-quote-top{background:var(--accent);color:#fff;padding:7px 18px;border-radius:20px;font-family:var(--font-main);font-size:12px;font-weight:600}.btn-quote-top:hover{background:var(--accent-hover)}
+.navbar{background:var(--nav-bg);box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}.navbar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:65px}.logo{font-family:var(--font-main);font-size:22px;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:8px}.logo span{color:var(--accent)}.logo-icon{background:var(--accent);color:#fff;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px}.nav-links{display:flex;align-items:center;gap:6px}.nav-links a{font-family:var(--font-main);font-size:13.5px;font-weight:500;color:var(--text-main);padding:8px 14px;border-radius:6px;transition:background .2s,color .2s}.nav-links a:hover,.nav-links a.active{background:var(--accent);color:#fff}.nav-links .btn-nav-quote{background:var(--accent);color:#fff;padding:8px 18px;border-radius:20px}.hamburger{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--dark)}.mobile-menu{display:none;flex-direction:column;background:#fff;padding:10px 20px 18px;border-top:1px solid var(--border)}.mobile-menu.open{display:flex}.mobile-menu a{font-family:var(--font-main);font-size:14px;font-weight:500;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text-main)}.mobile-menu a:hover{color:var(--accent)}
+.page-hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 70%,#e84118 100%);color:#fff;padding:55px 20px 40px;text-align:center}.page-hero-inner{max-width:650px;margin:0 auto}.page-hero h1{font-family:var(--font-main);font-size:34px;font-weight:700;margin-bottom:10px}.page-hero h1 span{color:var(--accent)}.page-hero p{color:#b2bec3;font-size:15px}
+.breadcrumb{background:#fff;padding:10px 20px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted)}.breadcrumb-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px}.breadcrumb a{color:var(--accent)}
+
+/* FILTER TABS */
+.filter-bar{max-width:1200px;margin:32px auto 0;padding:0 20px}
+.filter-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter-tab{padding:9px 20px;border-radius:22px;border:1.5px solid var(--border);font-family:var(--font-main);font-size:13px;font-weight:600;cursor:pointer;color:var(--text-muted);transition:all .2s;background:#fff}
+.filter-tab:hover,.filter-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* PRODUCTS GRID */
+.products-wrap{max-width:1200px;margin:0 auto 40px;padding:0 20px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.prod-card.featured{border:2px solid var(--accent)}
+.prod-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-family:var(--font-main);font-size:11px;font-weight:700;padding:4px 12px;border-radius:12px;text-transform:uppercase}
+.prod-img{position:relative;height:180px;background:linear-gradient(135deg,var(--dark),var(--dark2));display:flex;align-items:center;justify-content:center}
+.prod-img i{font-size:56px;color:rgba(232,65,24,.5)}
+.prod-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.prod-category{font-family:var(--font-main);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:6px}
+.prod-body h3{font-family:var(--font-main);font-size:16px;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.3}
+.prod-features{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;flex:1}
+.prod-features li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)}
+.prod-features li i{color:var(--accent);font-size:12px;flex-shrink:0}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);margin-top:auto}
+.prod-price{font-family:var(--font-main);font-size:18px;font-weight:700;color:var(--accent)}
+.prod-price small{font-size:11px;color:var(--text-muted);font-weight:400;display:block;margin-top:1px}
+.btn-prod{background:var(--accent);color:#fff;padding:9px 18px;border-radius:20px;font-family:var(--font-main);font-size:12px;font-weight:600;transition:background .2s;white-space:nowrap}
+.btn-prod:hover{background:var(--accent-hover)}
+
+/* CATEGORIES SECTION */
+.cat-section{max-width:1200px;margin:0 auto 36px;padding:0 20px}
+.section-eyebrow{font-family:var(--font-main);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:8px}
+.section-title{font-family:var(--font-main);font-size:26px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.section-sub{color:var(--text-muted);font-size:14px;margin-bottom:24px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 16px;text-align:center;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.cat-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),#ff6b35);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;color:#fff}
+.cat-card h4{font-family:var(--font-main);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.cat-card p{font-size:12px;color:var(--text-muted)}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:50px 20px;text-align:center;margin-bottom:40px}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:var(--font-main);font-size:28px;font-weight:700;color:#fff;margin-bottom:10px}
+.cta-inner p{color:#b2bec3;font-size:15px;margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta-primary{background:var(--accent);color:#fff;padding:13px 30px;border-radius:25px;font-family:var(--font-main);font-weight:700;font-size:14px;transition:background .2s;display:flex;align-items:center;gap:8px}
+.btn-cta-primary:hover{background:var(--accent-hover)}
+.btn-cta-outline{border:2px solid rgba(255,255,255,.3);color:#fff;padding:13px 30px;border-radius:25px;font-family:var(--font-main);font-weight:600;font-size:14px;transition:border .2s;display:flex;align-items:center;gap:8px}
+.btn-cta-outline:hover{border-color:#fff}
+
+footer{background:var(--dark);color:#fff;padding:50px 20px 0}.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1.4fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}.footer-logo{font-family:var(--font-main);font-size:20px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}.footer-logo span{color:var(--accent)}.footer-about{font-size:13.5px;color:#b2bec3;line-height:1.7;margin-bottom:18px}.footer-contact-list{display:flex;flex-direction:column;gap:10px}.footer-contact-list li{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:#b2bec3}.footer-contact-list li i{color:var(--accent);font-size:14px;margin-top:2px;flex-shrink:0}.footer-contact-list a{color:#b2bec3;transition:color .2s}.footer-contact-list a:hover{color:var(--accent)}.footer-col h4{font-family:var(--font-main);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;color:#fff;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}.footer-links{display:flex;flex-direction:column;gap:10px}.footer-links a{color:#b2bec3;font-size:13.5px;transition:color .2s,padding .2s;display:flex;align-items:center;gap:8px}.footer-links a::before{content:'›';color:var(--accent);font-size:16px}.footer-links a:hover{color:var(--accent);padding-left:4px}.footer-map iframe{width:100%;height:180px;border-radius:8px;border:none;margin-top:4px}.footer-social{display:flex;gap:10px;margin-top:16px}.footer-social a{background:rgba(255,255,255,.08);color:#b2bec3;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .2s,color .2s}.footer-social a:hover{background:var(--accent);color:#fff}.footer-bottom{max-width:1200px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#636e72;flex-wrap:wrap;gap:8px}.footer-bottom a{color:var(--accent)}
+.whatsapp-float{position:fixed;bottom:28px;right:28px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;transition:transform .2s}.whatsapp-float:hover{transform:scale(1.12)}
+.logo-icon{background:var(--accent);color:#fff;border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.nav-links{display:none}.hamburger{display:block}}
+@media(max-width:600px){.page-hero h1{font-size:24px}.products-grid{grid-template-columns:1fr}.cat-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr}.topbar-inner{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-welcome">⭐ WELCOME TO YOUR COMPANY NAME</span>
+      <span class="topbar-tagline">Professional CCTV Installation in Islamabad</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <a href="quote.html" class="btn-quote-top">Get Quote</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-video"></i></div>Your<span>Company</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="products.html" class="active">All Products</a></li>
+      <li><a href="quote.html" class="btn-nav-quote">Get Quote</a></li><li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">All Products</a><a href="quote.html">Get Quote</a><a href="contact.html">Contact Us</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Our <span>Products</span> & Packages</h1>
+    <p>Browse our complete range of CCTV cameras, DVR packages, and security solutions for every need and budget.</p>
+  </div>
+</section>
+<div class="breadcrumb"><div class="breadcrumb-inner"><a href="index.html">Home</a><span style="margin:0 6px;font-size:10px"><i class="fas fa-chevron-right"></i></span><span>All Products</span></div></div>
+
+<!-- CATEGORIES -->
+<section class="cat-section" style="margin-top:36px">
+  <div class="section-eyebrow">Browse By Category</div>
+  <div class="section-title">Product Categories</div>
+  <p class="section-sub">Everything you need for complete security coverage.</p>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterProducts('cctv')"><div class="cat-icon"><i class="fas fa-camera"></i></div><h4>CCTV Packages</h4><p>Complete camera packages</p></div>
+    <div class="cat-card" onclick="filterProducts('solar')"><div class="cat-icon"><i class="fas fa-solar-panel"></i></div><h4>Solar Packages</h4><p>Solar power solutions</p></div>
+    <div class="cat-card" onclick="filterProducts('hikvision')"><div class="cat-icon"><i class="fas fa-video"></i></div><h4>Hikvision</h4><p>Authorized Hikvision products</p></div>
+    <div class="cat-card" onclick="filterProducts('dahua')"><div class="cat-icon"><i class="fas fa-eye"></i></div><h4>Dahua</h4><p>Authorized Dahua products</p></div>
+  </div>
+</section>
+
+<!-- FILTER TABS + PRODUCTS -->
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <div class="filter-tab active" onclick="filterProducts('all',this)">All Products</div>
+    <div class="filter-tab" onclick="filterProducts('cctv',this)">CCTV Packages</div>
+    <div class="filter-tab" onclick="filterProducts('solar',this)">Solar Packages</div>
+    <div class="filter-tab" onclick="filterProducts('hikvision',this)">Hikvision</div>
+    <div class="filter-tab" onclick="filterProducts('dahua',this)">Dahua</div>
+  </div>
+</div>
+
+<div class="products-wrap">
+  <div class="products-grid" id="productsGrid">
+
+    <!-- EDIT: Add/remove products. Each card has data-cat attribute for filtering -->
+    <div class="prod-card featured" data-cat="cctv">
+      <div class="prod-img"><span class="prod-badge">Best Seller</span><i class="fas fa-camera-retro"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">CCTV Package</div>
+        <h3>4 Wireless Camera Package</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 4x Wireless IP Cameras</li>
+          <li><i class="fas fa-check"></i> NVR 4 Channel</li>
+          <li><i class="fas fa-check"></i> 1TB Hard Disk</li>
+          <li><i class="fas fa-check"></i> Night Vision</li>
+          <li><i class="fas fa-check"></i> Mobile App Access</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv hikvision">
+      <div class="prod-img"><i class="fas fa-video"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Hikvision Package</div>
+        <h3>8 Camera Package 1MP HD</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 8x Hikvision 1MP Cameras</li>
+          <li><i class="fas fa-check"></i> 8 Channel DVR</li>
+          <li><i class="fas fa-check"></i> 1TB Hard Disk</li>
+          <li><i class="fas fa-check"></i> Night Vision IR</li>
+          <li><i class="fas fa-check"></i> Remote Monitoring</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv hikvision">
+      <div class="prod-img"><i class="fas fa-video"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Hikvision Package</div>
+        <h3>8 Camera Package 2MP HD</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 8x Hikvision 2MP Cameras</li>
+          <li><i class="fas fa-check"></i> 8 Channel DVR</li>
+          <li><i class="fas fa-check"></i> 2TB Hard Disk</li>
+          <li><i class="fas fa-check"></i> Full HD Recording</li>
+          <li><i class="fas fa-check"></i> Mobile App Access</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv dahua">
+      <div class="prod-img"><i class="fas fa-camera"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Dahua Package</div>
+        <h3>4 Camera Package 1MP HD</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 4x Dahua 1MP Cameras</li>
+          <li><i class="fas fa-check"></i> 4 Channel DVR</li>
+          <li><i class="fas fa-check"></i> 500GB Hard Disk</li>
+          <li><i class="fas fa-check"></i> Night Vision</li>
+          <li><i class="fas fa-check"></i> Easy Installation</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv dahua">
+      <div class="prod-img"><i class="fas fa-camera"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Dahua Package</div>
+        <h3>4 Camera Package 2MP HD</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 4x Dahua 2MP Cameras</li>
+          <li><i class="fas fa-check"></i> 4 Channel DVR</li>
+          <li><i class="fas fa-check"></i> 1TB Hard Disk</li>
+          <li><i class="fas fa-check"></i> Full HD Recording</li>
+          <li><i class="fas fa-check"></i> Remote Viewing</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv hikvision">
+      <div class="prod-img"><i class="fas fa-network-wired"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">IP Package</div>
+        <h3>4 Camera Package 2MP IP</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 4x 2MP IP Cameras</li>
+          <li><i class="fas fa-check"></i> NVR 4 Channel</li>
+          <li><i class="fas fa-check"></i> 1TB Hard Disk</li>
+          <li><i class="fas fa-check"></i> POE Support</li>
+          <li><i class="fas fa-check"></i> H.265+ Compression</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLAR PACKAGES -->
+    <div class="prod-card" data-cat="solar">
+      <div class="prod-img"><i class="fas fa-solar-panel"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Solar Package</div>
+        <h3>3KW Solar System</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 3KW Hybrid Inverter</li>
+          <li><i class="fas fa-check"></i> 6x 500W Solar Panels</li>
+          <li><i class="fas fa-check"></i> 200Ah Battery</li>
+          <li><i class="fas fa-check"></i> Complete Wiring</li>
+          <li><i class="fas fa-check"></i> Professional Installation</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="solar">
+      <div class="prod-img"><i class="fas fa-solar-panel"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Solar Package</div>
+        <h3>5KW Solar System</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> 5KW Hybrid Inverter</li>
+          <li><i class="fas fa-check"></i> 10x 500W Solar Panels</li>
+          <li><i class="fas fa-check"></i> 200Ah x2 Battery Bank</li>
+          <li><i class="fas fa-check"></i> Net Metering Ready</li>
+          <li><i class="fas fa-check"></i> Professional Installation</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Call for Price<small>Installation included</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="cctv">
+      <div class="prod-img"><i class="fas fa-sliders-h"></i></div>
+      <div class="prod-body">
+        <div class="prod-category">Custom Package</div>
+        <h3>Custom Security Solution</h3>
+        <ul class="prod-features">
+          <li><i class="fas fa-check"></i> Any number of cameras</li>
+          <li><i class="fas fa-check"></i> Tailored to your budget</li>
+          <li><i class="fas fa-check"></i> Free site survey</li>
+          <li><i class="fas fa-check"></i> Any brand available</li>
+          <li><i class="fas fa-check"></i> Flexible payment plans</li>
+        </ul>
+        <div class="prod-footer">
+          <div class="prod-price">Custom Price<small>Contact us for details</small></div>
+          <a href="quote.html" class="btn-prod">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <h2>Not Sure Which Package to Choose?</h2>
+    <p>Get a free consultation. Our experts will recommend the best security solution for your property.</p>
+    <div class="cta-btns">
+      <a href="quote.html" class="btn-cta-primary"><i class="fas fa-clipboard-list"></i> Get Free Quote</a>
+      <a href="contact.html" class="btn-cta-outline"><i class="fas fa-phone"></i> Call Us Now</a>
+    </div>
+  </div>
+</div>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><div class="logo-icon"><i class="fas fa-video"></i></div>Your<span>Company</span></div>
+      <p class="footer-about">Professional CCTV camera installation and security solutions in Islamabad & Rawalpindi. Trusted by 500+ clients.</p>
+      <ul class="footer-contact-list">
+        <li><i class="fas fa-map-marker-alt"></i><span>Shop No 3, ZamZam Center, Main PWD Road, Pakistan Town, Islamabad</span></li>
+        <li><i class="fas fa-phone"></i><a href="tel:03215889168">0321-5889168</a></li>
+        <li><i class="fas fa-phone-alt"></i><a href="tel:05183175218">051-8317518</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:sales@yourcompany.com">sales@yourcompany.com</a></li>
+      </ul>
+      <div class="footer-social" style="margin-top:18px">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Important Links</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">All Products</a><a href="quote.html">Get Quote</a><a href="contact.html">Contact Us</a></div></div>
+    <div class="footer-col"><h4>Our Location</h4><iframe src="https://maps.google.com/maps?q=Pakistan+Town+Islamabad&t=m&z=14&output=embed&iwloc=near" allowfullscreen loading="lazy" title="Location"></iframe></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Your Company Name. All rights reserved.</span><span>Designed by <a href="#">Your Company</a></span></div>
+</footer>
+
+<a href="https://wa.me/923215889168" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function filterProducts(cat,tabEl){
+  if(tabEl){document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));tabEl.classList.add('active')}
+  document.querySelectorAll('.prod-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat.includes(cat)){card.style.display='flex'}else{card.style.display='none'}
+  })
+}
+</script>
+</body>
+</html>

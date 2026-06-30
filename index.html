@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCTV Camera Installation in Pakistan - Mehtab Nafees</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --accent:#e84118; --accent-hover:#c23616; --dark:#1a1a2e; --dark2:#16213e;
+  --nav-bg:#fff; --body-bg:#f5f6fa; --card-bg:#fff; --text-main:#2d3436;
+  --text-muted:#636e72; --border:#dfe6e9; --shadow:0 4px 24px rgba(0,0,0,.10);
+  --shadow-md:0 8px 32px rgba(0,0,0,.13); --radius:8px;
+  --font-main:'Poppins',sans-serif; --font-body:'Roboto',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--body-bg);color:var(--text-main);font-size:15px}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+
+/* TOP BAR */
+.topbar{background:var(--dark);color:#fff;padding:9px 0;font-size:13px}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.topbar-welcome{font-family:var(--font-main);font-weight:600;font-size:13px;letter-spacing:.5px}
+.topbar-tagline{color:#b2bec3;font-size:12px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-social a{color:#b2bec3;font-size:15px;margin-left:10px;transition:color .2s}
+.topbar-social a:hover{color:var(--accent)}
+.btn-quote-top{background:var(--accent);color:#fff;padding:7px 18px;border-radius:20px;font-family:var(--font-main);font-size:12px;font-weight:600;transition:background .2s,transform .1s;white-space:nowrap}
+.btn-quote-top:hover{background:var(--accent-hover);transform:scale(1.04)}
+
+/* NAVBAR */
+.navbar{background:var(--nav-bg);box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+.navbar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:65px}
+.logo{font-family:var(--font-main);font-size:22px;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.logo-icon{background:var(--accent);color:#fff;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{font-family:var(--font-main);font-size:13.5px;font-weight:500;color:var(--text-main);padding:8px 14px;border-radius:6px;transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--accent);color:#fff}
+.nav-links .btn-nav-quote{background:var(--accent);color:#fff;padding:8px 18px;border-radius:20px}
+.nav-links .btn-nav-quote:hover{background:var(--accent-hover)}
+.hamburger{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--dark)}
+.mobile-menu{display:none;flex-direction:column;background:#fff;padding:10px 20px 18px;border-top:1px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-main);font-size:14px;font-weight:500;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text-main)}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 60%,#e84118 100%);color:#fff;padding:70px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:rgba(232,65,24,.15);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:220px;height:220px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero h1{font-family:var(--font-main);font-size:38px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:15px;color:#b2bec3;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-hero-primary{background:var(--accent);color:#fff;padding:13px 30px;border-radius:25px;font-family:var(--font-main);font-weight:600;font-size:14px;transition:background .2s,transform .1s;display:flex;align-items:center;gap:8px}
+.btn-hero-primary:hover{background:var(--accent-hover);transform:scale(1.04)}
+.btn-hero-secondary{background:rgba(255,255,255,.1);color:#fff;padding:13px 30px;border-radius:25px;font-family:var(--font-main);font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.25);transition:background .2s;display:flex;align-items:center;gap:8px}
+.btn-hero-secondary:hover{background:rgba(255,255,255,.2)}
+
+.breadcrumb{background:#fff;padding:10px 20px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted)}
+.breadcrumb-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.breadcrumb a{color:var(--accent)}
+
+/* TRUST BADGES */
+.trust-bar{background:#fff;border-bottom:1px solid var(--border);padding:14px 20px}
+.trust-bar-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px}
+.trust-item{display:flex;align-items:center;gap:8px;font-family:var(--font-main);font-size:13px;font-weight:500;color:var(--text-main)}
+.trust-item i{color:var(--accent);font-size:18px}
+
+/* MAIN CONTENT */
+.main-content{max-width:1200px;margin:36px auto;padding:0 20px;display:grid;grid-template-columns:1fr 420px;gap:32px}
+
+/* SERVICES */
+.services-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;height:fit-content}
+.section-eyebrow{font-family:var(--font-main);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:10px}
+.services-card h2{font-family:var(--font-main);font-size:24px;font-weight:700;color:var(--dark);margin-bottom:20px}
+.services-list{display:flex;flex-direction:column;gap:12px}
+.service-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#f8f9fa;border-radius:8px;border-left:3px solid var(--accent);transition:background .2s,transform .1s}
+.service-item:hover{background:#fff5f3;transform:translateX(4px)}
+.service-item i{color:var(--accent);font-size:16px;margin-top:2px;flex-shrink:0}
+.service-item span{font-size:14px;line-height:1.5}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat-box{background:var(--dark);color:#fff;border-radius:8px;padding:16px 10px;text-align:center}
+.stat-box .num{font-family:var(--font-main);font-size:24px;font-weight:700;color:var(--accent)}
+.stat-box .lbl{font-size:11px;color:#b2bec3;margin-top:3px}
+
+/* WHY US SECTION */
+.why-section{max-width:1200px;margin:0 auto 36px;padding:0 20px}
+.section-title{font-family:var(--font-main);font-size:26px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.section-sub{color:var(--text-muted);font-size:14px;margin-bottom:24px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 18px;text-align:center;transition:transform .2s,box-shadow .2s}
+.why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.why-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),#ff6b35);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:#fff}
+.why-card h4{font-family:var(--font-main);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.why-card p{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* FORM CARD */
+.form-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:32px;border-top:4px solid var(--accent)}
+.form-card h3{font-family:var(--font-main);font-size:18px;font-weight:700;color:var(--dark);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.form-card h3 i{color:var(--accent)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:var(--font-main);font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-group label .req{color:var(--accent);margin-left:2px}
+.form-control{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:7px;font-family:var(--font-body);font-size:14px;color:var(--text-main);background:#fff;transition:border .2s,box-shadow .2s;outline:none}
+.form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,65,24,.10)}
+.form-control.error{border-color:#d63031}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radio-grid{display:flex;flex-direction:column;gap:8px}
+.radio-item,.check-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;cursor:pointer;transition:border .2s,background .2s;font-size:13.5px}
+.radio-item:hover,.check-item:hover{border-color:var(--accent);background:#fff5f3}
+.radio-item input,.check-item input{accent-color:var(--accent);width:15px;height:15px}
+.radio-item.selected,.check-item.selected{border-color:var(--accent);background:#fff5f3}
+.check-row{display:flex;gap:10px;flex-wrap:wrap}
+.check-row .check-item{flex:1;min-width:90px}
+.divider-or{text-align:center;font-family:var(--font-main);font-size:12px;font-weight:600;color:var(--text-muted);margin:8px 0;position:relative}
+.divider-or::before,.divider-or::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+.divider-or::before{left:0}.divider-or::after{right:0}
+.slider-wrap{padding:4px 0}
+.slider-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}
+.slider-val{font-family:var(--font-main);font-weight:700;font-size:20px;color:var(--accent)}
+input[type="range"]{width:100%;accent-color:var(--accent);height:5px;cursor:pointer}
+.harddisk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hd-item{padding:9px 6px;border:1.5px solid var(--border);border-radius:7px;text-align:center;cursor:pointer;font-family:var(--font-main);font-size:12px;font-weight:600;transition:border .2s,background .2s,color .2s}
+.hd-item:hover{border-color:var(--accent);color:var(--accent)}
+.hd-item.selected{border-color:var(--accent);background:var(--accent);color:#fff}
+.btn-submit{width:100%;background:var(--accent);color:#fff;border:none;padding:14px 20px;border-radius:25px;font-family:var(--font-main);font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .2s,transform .1s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-submit:hover{background:var(--accent-hover);transform:scale(1.02)}
+.btn-submit:disabled{background:#b2bec3;cursor:not-allowed;transform:none}
+.form-success{display:none;background:#d4efdf;color:#1e8449;border-radius:8px;padding:14px 18px;margin-top:12px;font-family:var(--font-main);font-size:14px;font-weight:600;text-align:center}
+
+/* GALLERY */
+.gallery-section{max-width:1200px;margin:0 auto 36px;padding:0 20px}
+.section-header{margin-bottom:24px}
+.section-header h2{font-family:var(--font-main);font-size:26px;font-weight:700;color:var(--dark)}
+.section-header p{color:var(--text-muted);margin-top:6px;font-size:14px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-item{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;position:relative}
+.gallery-item img{width:100%;height:200px;object-fit:cover;transition:transform .35s ease}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(232,65,24,0);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.gallery-overlay i{color:#fff;font-size:28px;opacity:0;transition:opacity .3s}
+.gallery-item:hover .gallery-overlay{background:rgba(232,65,24,.45)}
+.gallery-item:hover .gallery-overlay i{opacity:1}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center}
+.lightbox.active{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.6)}
+.lightbox-close{position:absolute;top:20px;right:28px;color:#fff;font-size:36px;cursor:pointer;line-height:1;font-family:var(--font-main)}
+
+/* INFO */
+.info-section{max-width:1200px;margin:0 auto 36px;padding:0 20px}
+.info-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px}
+.info-card h2{font-family:var(--font-main);font-size:24px;font-weight:700;color:var(--dark);margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--accent);display:inline-block}
+.info-card p{color:var(--text-muted);line-height:1.75;margin-bottom:20px;font-size:14.5px}
+.info-card h3{font-family:var(--font-main);font-size:17px;font-weight:700;color:var(--dark);margin:24px 0 10px}
+.info-card ul{padding-left:0;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.info-card ul li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text-muted)}
+.info-card ul li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.faq-item{background:#f8f9fa;border-radius:8px;padding:18px;border-left:3px solid var(--accent)}
+.faq-item h4{font-family:var(--font-main);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.faq-item p{font-size:13.5px;color:var(--text-muted);margin:0;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;padding:50px 20px 0}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1.4fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-logo{font-family:var(--font-main);font-size:20px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.footer-logo span{color:var(--accent)}
+.footer-about{font-size:13.5px;color:#b2bec3;line-height:1.7;margin-bottom:18px}
+.footer-contact-list{display:flex;flex-direction:column;gap:10px}
+.footer-contact-list li{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:#b2bec3}
+.footer-contact-list li i{color:var(--accent);font-size:14px;margin-top:2px;flex-shrink:0}
+.footer-contact-list a{color:#b2bec3;transition:color .2s}
+.footer-contact-list a:hover{color:var(--accent)}
+.footer-col h4{font-family:var(--font-main);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;color:#fff;padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:#b2bec3;font-size:13.5px;transition:color .2s,padding .2s;display:flex;align-items:center;gap:8px}
+.footer-links a::before{content:'›';color:var(--accent);font-size:16px}
+.footer-links a:hover{color:var(--accent);padding-left:4px}
+.footer-map iframe{width:100%;height:180px;border-radius:8px;border:none;margin-top:4px}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.footer-social a{background:rgba(255,255,255,.08);color:#b2bec3;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .2s,color .2s}
+.footer-social a:hover{background:var(--accent);color:#fff}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#636e72;flex-wrap:wrap;gap:8px}
+.footer-bottom a{color:var(--accent)}
+.whatsapp-float{position:fixed;bottom:28px;right:28px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;transition:transform .2s}
+.whatsapp-float:hover{transform:scale(1.12)}
+
+/* RESPONSIVE */
+@media(max-width:900px){.main-content{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.faq-grid{grid-template-columns:1fr}.why-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.hamburger{display:block}}
+@media(max-width:600px){.hero h1{font-size:24px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr}.topbar-inner{justify-content:center;text-align:center}.topbar-left{flex-direction:column;gap:4px}.form-row{grid-template-columns:1fr}.harddisk-grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-welcome">⭐ WELCOME TO TECHNO SURVEILLANCE</span>
+      <span class="topbar-tagline">Professional CCTV Installation in All Over Pakistan</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <a href="quote.html" class="btn-quote-top">Get Quote</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-video"></i></div>
+      Techno<span>Surveillance</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">All Products</a></li>
+      <li><a href="quote.html" class="btn-nav-quote">Get Quote</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="products.html">All Products</a>
+    <a href="quote.html">Get Quote</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>CCTV Camera <span>Installation</span> in All Over Pakistan</h1>
+    <p>Professional security camera installation for homes, offices & businesses across All Over Pakistan, Rawalpindi & surrounding areas.</p>
+    <div class="hero-btns">
+      <a href="quote.html" class="btn-hero-primary"><i class="fas fa-clipboard-list"></i> Get Free Quote</a>
+      <a href="tel:03002501317" class="btn-hero-secondary"><i class="fas fa-phone"></i> Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a>
+    <span style="margin:0 6px;font-size:10px"><i class="fas fa-chevron-right"></i></span>
+    <span>CCTV Camera Installation</span>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><i class="fas fa-shield-alt"></i> 100% Trusted Service</div>
+    <div class="trust-item"><i class="fas fa-clock"></i> Same Day Installation</div>
+    <div class="trust-item"><i class="fas fa-star"></i> 500+ Happy Clients</div>
+    <div class="trust-item"><i class="fas fa-headset"></i> 24/7 Support</div>
+    <div class="trust-item"><i class="fas fa-tools"></i> 1 Year Warranty</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <!-- Services -->
+  <div>
+    <div class="services-card">
+      <div class="section-eyebrow">Our Services</div>
+      <h2>We Are at Your Service</h2>
+      <div class="services-list">
+        <div class="service-item"><i class="fas fa-camera"></i><span>CCTV camera installation in All Over Pakistan and surrounding areas</span></div>
+        <div class="service-item"><i class="fas fa-lightbulb"></i><span>Advice, guidance, and specification of what CCTV system is needed</span></div>
+        <div class="service-item"><i class="fas fa-tools"></i><span>Professional installation across All Over Pakistan / Rawalpindi</span></div>
+        <div class="service-item"><i class="fas fa-wrench"></i><span>Maintenance and repair of existing CCTV systems</span></div>
+        <div class="service-item"><i class="fas fa-sync-alt"></i><span>Upgrades to your current CCTV systems</span></div>
+        <div class="service-item"><i class="fas fa-shield-alt"></i><span>24-hour property, people and operations monitoring</span></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">500+</div><div class="lbl">Installations</div></div>
+        <div class="stat-box"><div class="num">10+</div><div class="lbl">Years Exp.</div></div>
+        <div class="stat-box"><div class="num">24/7</div><div class="lbl">Support</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Form -->
+  <div id="quote-form">
+    <div class="form-card">
+      <h3><i class="fas fa-clipboard-check"></i> Get Installation Quote</h3>
+      <div class="form-group"><label>Name <span class="req">*</span></label><input type="text" id="f-name" class="form-control" placeholder="Your full name"></div>
+      <div class="form-group"><label>Contact Number <span class="req">*</span></label><input type="tel" id="f-phone" class="form-control" placeholder="e.g. 0321-5889168"></div>
+      <div class="form-group">
+        <label>Address</label>
+        <div class="form-row"><input type="text" class="form-control" placeholder="Address Line 1"><input type="text" class="form-control" placeholder="City"></div>
+        <input type="text" class="form-control" placeholder="State / Province" style="margin-top:8px">
+        <textarea class="form-control" rows="2" placeholder="Complete address..." style="margin-top:8px;resize:vertical;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Select Your Package</label>
+        <div class="radio-grid" id="packageGroup">
+          <label class="radio-item"><input type="radio" name="package" value="4 Wireless"> 4 Wireless Camera Package</label>
+          <label class="radio-item"><input type="radio" name="package" value="8cam1mp"> 8 Camera Package 1MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="8cam2mp"> 8 Camera Package 2MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4cam1mp"> 4 Camera Package 1MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4cam2mp"> 4 Camera Package 2MP HD</label>
+          <label class="radio-item"><input type="radio" name="package" value="4cam2mpip"> 4 Camera Package 2MP IP</label>
+        </div>
+        <div class="divider-or">OR</div>
+        <label class="radio-item"><input type="radio" name="package" value="custom"> Custom requirements</label>
+      </div>
+      <div class="form-group">
+        <label>Select Brand</label>
+        <div class="check-row">
+          <label class="check-item"><input type="checkbox"> Hikvision</label>
+          <label class="check-item"><input type="checkbox"> Dahua</label>
+          <label class="check-item"><input type="checkbox"> Other</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Number of Cameras</label>
+        <div class="slider-wrap">
+          <div class="slider-label"><span>Select cameras needed</span><span class="slider-val" id="camVal">1</span></div>
+          <input type="range" id="camSlider" min="1" max="64" value="1" oninput="updateSlider()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Video Recorder (DVR/NVR)</label>
+        <select id="dvrSelect" class="form-control"><option value="">-- Select Channels --</option></select>
+      </div>
+      <div class="form-group">
+        <label>Select Hard Disk</label>
+        <div class="harddisk-grid">
+          <div class="hd-item" onclick="selectHD(this)">320 GB</div>
+          <div class="hd-item" onclick="selectHD(this)">500 GB</div>
+          <div class="hd-item" onclick="selectHD(this)">1 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">2 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">4 TB</div>
+          <div class="hd-item" onclick="selectHD(this)">8 TB</div>
+        </div>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea id="f-notes" class="form-control" rows="3" placeholder="Describe your requirements..."></textarea></div>
+      <button class="btn-submit" id="submitBtn" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Submit Quote Request</button>
+      <div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i> Thank you! We'll contact you within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="section-eyebrow">Why Choose Us</div>
+  <div class="section-title">All Over Pakistan's Most Trusted CCTV Company</div>
+  <p class="section-sub">Certified professionals, premium brands, and unmatched after-sales support.</p>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon"><i class="fas fa-certificate"></i></div><h4>Certified Installers</h4><p>All our technicians are trained and certified for professional CCTV installation.</p></div>
+    <div class="why-card"><div class="why-icon"><i class="fas fa-tag"></i></div><h4>Best Prices</h4><p>Competitive rates with no hidden charges. Get the best value for your security investment.</p></div>
+    <div class="why-card"><div class="why-icon"><i class="fas fa-clock"></i></div><h4>Fast Installation</h4><p>Same-day or next-day installation available across All Over Pakistan and Rawalpindi.</p></div>
+    <div class="why-card"><div class="why-icon"><i class="fas fa-headset"></i></div><h4>24/7 Support</h4><p>Round-the-clock customer support and maintenance for all installed systems.</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Work</div>
+    <h2>CCTV Installation Gallery</h2>
+    <p>Real installations by our professional team across All Over Pakistan & Rawalpindi.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/1a1a2e/e84118?text=CCTV+Work+1" alt="Work 1"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/16213e/e84118?text=CCTV+Work+2" alt="Work 2"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/2d3436/e84118?text=CCTV+Work+3" alt="Work 3"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/1a1a2e/ffffff?text=CCTV+Work+4" alt="Work 4"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/e84118/ffffff?text=CCTV+Work+5" alt="Work 5"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="https://placehold.co/400x300/16213e/ffffff?text=CCTV+Work+6" alt="Work 6"><div class="gallery-overlay"><i class="fas fa-expand"></i></div></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><span class="lightbox-close">&times;</span><img id="lightboxImg" src="" alt=""></div>
+
+<!-- INFO -->
+<section class="info-section">
+  <div class="info-card">
+    <h2>CCTV Camera Installation in All Over Pakistan</h2>
+    <p>We provide high-quality CCTV camera installation services in the capital of Pakistan. Due to increasing security concerns, many homes, offices, and businesses are now installing CCTV cameras. We offer the best rates with professional installation right at your doorstep.</p>
+    <h3>Types of CCTV Cameras</h3>
+    <ul><li>Dome Camera</li><li>Bullet Camera</li><li>C Mount Camera</li><li>Day / Night Camera</li><li>PTZ Camera (Pan-Tilt-Zoom)</li></ul>
+    <div class="faq-grid">
+      <div class="faq-item"><h4>What type of CCTV Camera Should I Buy?</h4><p>Choose based on your location. Indoor locations need dome cameras; outdoor locations benefit from bullet or PTZ cameras.</p></div>
+      <div class="faq-item"><h4>How many days can CCTV record?</h4><p>With adequate storage, CCTV systems can record up to 90 days or more depending on quality settings.</p></div>
+      <div class="faq-item"><h4>Is Maintenance Required?</h4><p>Minimal maintenance needed. Quality equipment with professional installation can run reliably for years.</p></div>
+      <div class="faq-item"><h4>Identification of Criminals</h4><p>High-resolution CCTV footage is a powerful tool for law enforcement to identify and prosecute criminals.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><div class="logo-icon"><i class="fas fa-video"></i></div>=TECHNO <span>SURVEILLANCE</span></div>
+      <p class="footer-about">Professional CCTV camera installation and security solutions in Pakistan, Rawalpindi, and surrounding areas. Trusted by 500+ clients.</p>
+      <ul class="footer-contact-list">
+        <li><i class="fas fa-map-marker-alt"></i><span>Shop No 3, ZamZam Center, Main PWD Road, Pakistan Town, All Over Pakistan</span></li>
+        <li><i class="fas fa-phone"></i><a href="tel:03002501317">03002501317</a></li>
+        <li><i class="fas fa-phone-alt"></i><a href="tel:03006729903">03006729903</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:sales@yourcompany.com">sales@yourcompany.com</a></li>
+      </ul>
+      <div class="footer-social" style="margin-top:18px">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Important Links</h4>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">CCTV Packages</a>
+        <a href="products.html">Solar Packages</a>
+        <a href="products.html">Hikvision Cameras</a>
+        <a href="products.html">Dahua Cameras</a>
+        <a href="about.html">About Us</a>
+        <a href="quote.html">Get Quote</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Our Location</h4>
+      <iframe src="https://maps.google.com/maps?q=Pakistan+Town+All Over Pakistan&t=m&z=14&output=embed&iwloc=near" allowfullscreen loading="lazy" title="Our Location"></iframe>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TECHNO SURVEILLANCE. All rights reserved.</span>
+    <span>Designed by <a href="#">TECHNO SURVEILLANCE</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/923215889168" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function updateSlider(){const v=document.getElementById('camSlider').value;document.getElementById('camVal').textContent=v;updateDVR(parseInt(v))}
+function updateDVR(c){const s=document.getElementById('dvrSelect');const opts=[{v:'',l:'-- Select Channels --'},{v:'4ch',l:'4 Channel',min:1},{v:'8ch',l:'8 Channel',min:1},{v:'16ch',l:'16 Channel',min:9},{v:'32ch',l:'32 Channel',min:17},{v:'64ch',l:'64 Channel',min:33}];const prev=s.value;s.innerHTML='';opts.forEach(o=>{if(!o.min||c>=o.min){const el=document.createElement('option');el.value=o.v;el.textContent=o.l;s.appendChild(el)}});s.value=prev}
+function selectHD(el){document.querySelectorAll('.hd-item').forEach(i=>i.classList.remove('selected'));el.classList.add('selected')}
+document.querySelectorAll('.radio-item').forEach(item=>{item.addEventListener('click',function(){const n=this.querySelector('input').name;document.querySelectorAll(`input[name="${n}"]`).forEach(i=>i.closest('.radio-item').classList.remove('selected'));this.classList.add('selected')})});
+document.querySelectorAll('.check-item').forEach(item=>{item.addEventListener('click',function(){this.classList.toggle('selected')})});
+function submitForm(){const n=document.getElementById('f-name');const p=document.getElementById('f-phone');let v=true;[n,p].forEach(f=>f.classList.remove('error'));if(!n.value.trim()){n.classList.add('error');n.focus();v=false}if(!p.value.trim()){p.classList.add('error');if(v)p.focus();v=false}if(!v)return;const b=document.getElementById('submitBtn');b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Submitting...';setTimeout(()=>{b.style.display='none';document.getElementById('formSuccess').style.display='block'},1800)}
+document.getElementById('f-name').addEventListener('input',function(){this.classList.remove('error')});
+document.getElementById('f-phone').addEventListener('input',function(){this.classList.remove('error')});
+function openLightbox(el){document.getElementById('lightboxImg').src=el.querySelector('img').src;document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+updateDVR(1);
+</script>
+</body>
+</html>
